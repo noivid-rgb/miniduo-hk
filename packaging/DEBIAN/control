@@ -1,0 +1,9 @@
+Package: dev.miniduo.hk
+Name: miniDuo HK (prototype)
+Version: 0.1.0
+Architecture: @ARCH@
+Description: Desk console for jailbroken iPad mini 4 (iPadOS 15), Hong Kong localisation prototype (@MODE@). Based on Wei04827/miniDuo (MIT).
+Maintainer: Vvi
+Author: Wei04827 (upstream), HK prototype adaptation
+Section: Applications
+Depends: firmware (>= 15.0)

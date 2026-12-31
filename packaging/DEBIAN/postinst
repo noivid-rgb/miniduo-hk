@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+# config/data dir stays in /var/mobile (real user dir on both rootful and rootless)
+mkdir -p /var/mobile/Library/miniDuo
+chown mobile:mobile /var/mobile/Library/miniDuo 2>/dev/null || true
+if command -v uicache >/dev/null 2>&1; then
+  uicache -p @APP_PATH@ || true
+fi
+exit 0
