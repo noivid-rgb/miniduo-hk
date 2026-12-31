@@ -1,0 +1,58 @@
+name: Build miniDuo HK prototype
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # macos-14 pins an Xcode whose SDK still ships MobileCoreServices
+    # (deprecated) and supports an iOS 15 deployment target.
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-path
+
+      # Binary icon PNGs cannot go through the Muse snapshot push, so fetch
+      # them from upstream at the pinned commit this prototype is based on.
+      - name: Fetch upstream icons
+        run: |
+          mkdir -p icons
+          curl -fsSL https://codeload.github.com/Wei04827/miniDuo/tar.gz/3834dd333281c2c03d5c7e8cf96dba8ead1639ae \
+            | tar xzf - --strip-components=2 -C icons --wildcards '*/icons/*.png'
+          ls icons/*.png | wc -l
+
+      - name: Install ldid and dpkg
+        run: brew install ldid dpkg
+
+      - name: Build rootless (Dopamine, /var/jb/Applications)
+        run: bash scripts/build-ci.sh rootless
+
+      - name: Build rootful fallback (palera1n, /Applications)
+        run: |
+          cp -R dist dist-rootless
+          bash scripts/build-ci.sh rootful
+          cp dist-rootless/* dist/
+          ls -lh dist/
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: miniduo-hk-prototype
+          path: dist/*
+          if-no-files-found: error
