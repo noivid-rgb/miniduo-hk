@@ -1,0 +1,10 @@
+{
+  "server": "",
+  "city": "香港",
+  "lat": 22.32,
+  "lon": 114.17,
+  "pages": [
+    { "title": "燈光", "path": "lights.html", "glyph": "remote", "color": "#8E8E96" },
+    { "title": "圖表", "path": "chart.html",  "glyph": "chart",  "color": "#34343A", "stay": true }
+  ]
+}

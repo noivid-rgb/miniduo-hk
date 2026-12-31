@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日圓匯率（原型 stub，未接駁）</title>
+<!--
+  Stub only: NOT wired into miniDuo yet, no live rate fetching.
+  Next step: serve from the Windows home server on LAN and add as a
+  miniDuo config page (stay: true), or port to a native widget after
+  the core app is proven on device. Rate must always show source +
+  update time; never present a reference rate as a bank dealing rate.
+-->
+<style>
+  body { font-family: -apple-system, "PingFang HK", sans-serif; background:#111; color:#f5f5f7;
+         margin:0; padding:32px; }
+  .big { font-size:72px; font-weight:700; }
+  .sub { color:#a1a1a6; font-size:20px; }
+  input { font-size:28px; padding:8px 12px; border-radius:10px; border:1px solid #444;
+          background:#1c1c1e; color:#f5f5f7; width:220px; }
+  table { font-size:24px; border-collapse:collapse; margin-top:24px; }
+  td { padding:6px 24px 6px 0; }
+</style>
+</head>
+<body>
+  <div class="sub">而家 100 円兌港幣（未接駁即時匯率）</div>
+  <div class="big">100円 = HK$<span id="per100">—</span></div>
+  <div class="sub">來源：<span id="source">未設定</span>｜更新時間：<span id="updated">—</span></div>
+
+  <p>
+    <label>手動入匯率（100円 = HK$）：
+      <input id="rate" type="number" step="0.01" placeholder="例如 4.83">
+    </label>
+  </p>
+  <p>
+    <label>日圓金額：<input id="jpy" type="number" placeholder="10000"></label>
+    <span class="sub">≈ HK$<span id="hkd">—</span>（未計卡費／免稅）</span>
+  </p>
+
+  <table id="common"></table>
+
+<script>
+  var rateEl = document.getElementById('rate'), jpyEl = document.getElementById('jpy');
+  function fmt(n) { return n.toLocaleString('zh-HK', {maximumFractionDigits: 2}); }
+  function render() {
+    var r = parseFloat(rateEl.value), j = parseFloat(jpyEl.value);
+    document.getElementById('per100').textContent = isFinite(r) ? fmt(r) : '—';
+    document.getElementById('hkd').textContent =
+      (isFinite(r) && isFinite(j)) ? fmt(j / 100 * r) : '—';
+    var rows = [1000, 3000, 5000, 10000, 30000, 50000, 100000].map(function (v) {
+      return '<tr><td>' + fmt(v) + '円</td><td>' +
+             (isFinite(r) ? 'HK$' + fmt(v / 100 * r) : '—') + '</td></tr>';
+    }).join('');
+    document.getElementById('common').innerHTML = rows;
+  }
+  rateEl.addEventListener('input', render);
+  jpyEl.addEventListener('input', render);
+  render();
+</script>
+</body>
+</html>

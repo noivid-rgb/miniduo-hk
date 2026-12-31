@@ -1,0 +1,9 @@
+build/
+config.json
+events.json
+.DS_Store
+__pycache__/
+*.ipa
+*.deb
+dist/
+dist-rootless/
