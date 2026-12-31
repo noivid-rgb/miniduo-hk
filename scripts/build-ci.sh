@@ -116,6 +116,10 @@ dpkg-deb --root-owner-group -b "$STAGE" "$DEB" 2>/dev/null || dpkg-deb -b "$STAG
 
 # --- package .app zip (manual SSH install / inspection) ---
 (cd build && zip -qr "../dist/miniDuo-${SUFFIX}.app.zip" miniDuo.app)
+# --- package .ipa for TrollStore-only install (no jailbreak) ---
+mkdir -p build/Payload
+cp -R "$APP_DIR" build/Payload/miniDuo.app
+(cd build && zip -qr "../dist/miniDuo-${SUFFIX}.ipa" Payload)
 
 ls -lh dist/
 echo "OK ($MODE): $DEB"
