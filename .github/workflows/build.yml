@@ -28,15 +28,6 @@ jobs:
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-path
 
-      # Binary icon PNGs cannot go through the Muse snapshot push, so fetch
-      # them from upstream at the pinned commit this prototype is based on.
-      - name: Fetch upstream icons
-        run: |
-          mkdir -p icons
-          curl -fsSL https://codeload.github.com/Wei04827/miniDuo/tar.gz/3834dd333281c2c03d5c7e8cf96dba8ead1639ae \
-            | tar xzf - --strip-components=2 -C icons --wildcards '*/icons/*.png'
-          ls icons/*.png | wc -l
-
       - name: Install ldid and dpkg
         run: brew install ldid dpkg
 
