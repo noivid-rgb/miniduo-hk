@@ -14,9 +14,9 @@ concurrency:
 
 jobs:
   build:
-    # macos-14 pins an Xcode whose SDK still ships MobileCoreServices
-    # (deprecated) and supports an iOS 15 deployment target.
-    runs-on: macos-14
+    # macos-14 was retired 2026-11-02. macos-15 + Xcode 16 keeps an SDK
+    # that still ships MobileCoreServices (deprecated) and iOS 15 target.
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,7 +24,7 @@ jobs:
       - name: Select Xcode
         run: |
           ls -d /Applications/Xcode*.app
-          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-path
 
