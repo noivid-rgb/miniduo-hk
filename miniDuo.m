@@ -426,7 +426,7 @@ static UIImage *SMBlurred(UIImage *src) {
     UIGraphicsEndImageContext();
     CIImage *in = [CIImage imageWithCGImage:small.CGImage];
     CIImage *out = [[in imageByClampingToExtent] imageByApplyingFilter:@"CIGaussianBlur" withInputParameters:@{ kCIInputRadiusKey: @7 }];
-    CGImageRef cg = [[CIContext contextWithOptions:nil] createCGImage:out fromRect:in.extent];
+    CGImageRef cg = [[CIContext contextWithOptions:@{ kCIContextUseSoftwareRenderer: @YES }] createCGImage:out fromRect:in.extent];
     if (!cg) return small;
     UIImage *img = [UIImage imageWithCGImage:cg];
     CGImageRelease(cg);
