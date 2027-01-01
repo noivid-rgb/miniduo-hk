@@ -223,12 +223,7 @@ static CGRect SMSlot(int c, int r, int w, int h) { return CGRectMake(kCX + c * k
 - (void)page:(NSInteger)i { _at = i; for (int k = 0; k < 3; k++) { _tab[k].on = k == i; _tab[k].alpha = 1; _pages[k].userInteractionEnabled = k == i; } [UIView animateWithDuration:0.22 animations:^{ for (int k = 0; k < 3; k++) { self->_pages[k].alpha = k == i; self->_pages[k].transform = CGAffineTransformMakeTranslation(0, k == i ? 0 : k > i ? 40 : -40); } }]; }
 
 // ---- 開關 ----
-static UIImage *SMVivid(UIImage *src, CGFloat r) {   // 模糊、加飽和、把亮部壓下來：顏色透得出來，白色小工具上的白字也看得清楚
-    static CIContext *cx; if (!cx) cx = [CIContext contextWithOptions:@{ kCIContextWorkingColorSpace: [NSNull null], kCIContextUseSoftwareRenderer: @YES }]; CIImage *in = [CIImage imageWithCGImage:src.CGImage]; if (!in) return src;
-    CIImage *o = [[[in imageByClampingToExtent] imageByApplyingFilter:@"CIGaussianBlur" withInputParameters:@{ kCIInputRadiusKey: @(r) }] imageByApplyingFilter:@"CIColorControls" withInputParameters:@{ kCIInputSaturationKey: @1.3 }];
-    CIVector *k = [CIVector vectorWithX:0.02 Y:1 Z:-0.45 W:0]; o = [o imageByApplyingFilter:@"CIColorPolynomial" withInputParameters:@{ @"inputRedCoefficients": k, @"inputGreenCoefficients": k, @"inputBlueCoefficients": k }];   // 暗部不動，白色壓到 57%
-    CGImageRef cg = [cx createCGImage:o fromRect:in.extent]; if (!cg) return src; UIImage *u = [UIImage imageWithCGImage:cg]; CGImageRelease(cg); return u;
-}
+static UIImage *SMVivid(UIImage *src, CGFloat r) { return src; }
 - (void)warm { UIGraphicsBeginImageContextWithOptions(CGSizeMake(64, 48), YES, 1); UIImage *i = UIGraphicsGetImageFromCurrentImageContext(); UIGraphicsEndImageContext(); (void)SMVivid(i, 4); [self look]; }   // 第一次用會慢，先跑一遍
 - (void)begin:(UIView *)root hide:(NSArray<UIView *> *)hide wall:(UIImage *)wall {
     if (_open || !self.hidden) return;
