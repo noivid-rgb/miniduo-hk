@@ -344,8 +344,7 @@ static UIImage *SMKindIcon(NSString *k) {   // 圖庫清單的圖示：靈感庫
 - (UIImage *)soften:(UIImage *)i to:(CGSize)z {   // 照滿版的裁法縮小再模糊
     CGSize q = CGSizeMake(z.width / 2, z.height / 2); CGFloat k = MAX(q.width / i.size.width, q.height / i.size.height), w = i.size.width * k, h = i.size.height * k;
     UIGraphicsBeginImageContextWithOptions(q, YES, 1); [i drawInRect:CGRectMake((q.width - w) / 2, (q.height - h) / 2, w, h)]; UIImage *s = UIGraphicsGetImageFromCurrentImageContext(); UIGraphicsEndImageContext();
-    static CIContext *x; static dispatch_once_t o; dispatch_once(&o, ^{ x = [CIContext contextWithOptions:@{ kCIContextUseSoftwareRenderer: @YES }]; }); CIImage *a = [CIImage imageWithCGImage:s.CGImage]; if (!a) return nil;
-    CGImageRef c = [x createCGImage:[[a imageByClampingToExtent] imageByApplyingGaussianBlurWithSigma:7] fromRect:a.extent]; if (!c) return nil; UIImage *r = [UIImage imageWithCGImage:c]; CGImageRelease(c); return r;
+    return s;
 }
 - (void)hang:(UIImage *)i card:(NSDictionary *)d {
     if (_shown) { CATransition *t = [CATransition animation]; t.type = kCATransitionFade; t.duration = 0.6; [_in.layer addAnimation:t forKey:@"swap"]; }
